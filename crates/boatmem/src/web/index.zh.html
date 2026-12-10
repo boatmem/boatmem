@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper" data-online-tiles-enabled="{{ONLINE_TILES}}" data-local-map-assets="{{LOCAL_MAP_ASSETS}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="/review.css">
+  <script src="/review.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#river">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="14"/><path d="M6.5 16.5 14 7.5l7.5 9H6.5Zm1.5 3.6c2.1.85 3.9-.85 6-.85s3.9 1.7 6 .85"/></svg>
+      <span>{{TITLE}}</span>
+    </a>
+    <nav aria-label="工作台">
+      <a href="#river" data-view="river">长卷时间线</a>
+      <a href="#people" data-view="people">人物故事线</a>
+      <a href="#wiki" data-view="wiki">专题百科</a>
+      <a href="#places" data-view="places">足迹地图</a>
+      <a href="#self" data-view="self">自我与待跟进</a>
+    </nav>
+    <div class="toolbar">
+      <button id="open-search" type="button" aria-haspopup="dialog" aria-label="搜记忆"><span>搜记忆</span> <kbd>⌘K</kbd></button>
+      <button class="icon" id="theme" type="button" aria-label="切换主题" title="切换深浅主题">☾</button>
+      <button class="icon" id="open-audit" type="button" aria-haspopup="dialog" aria-label="系统与审计" title="系统与审计">⚙</button>
+    </div>
+  </header>
+  <main id="workspace" aria-live="polite" aria-busy="true"></main>
+  <dialog id="search" class="search-dialog" aria-labelledby="search-title">
+    <div class="dialog-head"><h2 id="search-title">搜记忆</h2><button class="icon close" type="button" aria-label="关闭">×</button></div>
+    <form id="global-search" role="search">
+      <input id="search-query" type="search" aria-label="搜索人物、专题、记忆与原话" placeholder="搜索人物、专题、记忆与原话" required>
+      <button type="submit">搜索</button>
+    </form>
+    <div id="search-results" aria-live="polite"></div>
+  </dialog>
+  <dialog id="audit" class="drawer" aria-labelledby="audit-title">
+    <div class="dialog-head"><h2 id="audit-title">系统与审计</h2><button class="icon close" type="button" aria-label="关闭">×</button></div>
+    <div class="drawer-body">
+      <details open><summary>覆盖与账本</summary><div id="ledger-info"></div></details>
+      <details><summary>正式审核 · 待审候选</summary><div id="review-queue"></div></details>
+      <details><summary>底层检索</summary><div id="inspector"></div></details>
+      <details><summary>记忆演进</summary><div id="evolution-log"></div></details>
+      <details><summary>人物与承诺</summary><div id="counterparties"></div></details>
+      <details><summary>回忆与观察 · 非权威</summary><div id="memoir-log"></div></details>
+      <details><summary>案例与技能</summary><div id="skills-log"></div></details>
+    </div>
+  </dialog>
+  <dialog id="evidence" class="drawer" aria-labelledby="evidence-title">
+    <div class="dialog-head"><h2 id="evidence-title"></h2><button class="icon close" type="button" aria-label="关闭">×</button></div>
+    <div id="evidence-body" class="drawer-body" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

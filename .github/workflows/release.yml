@@ -1,0 +1,180 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            target: aarch64-apple-darwin
+            archive: tar.gz
+            bin: boatmem
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+            archive: tar.gz
+            bin: boatmem
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            archive: tar.gz
+            bin: boatmem
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            archive: tar.gz
+            bin: boatmem
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+            archive: zip
+            bin: boatmem.exe
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Build release binary
+        run: cargo build --release --locked --target ${{ matrix.target }} -p boatmem
+
+      - name: Package Unix tarball
+        if: matrix.archive == 'tar.gz'
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            TAG="${{ inputs.tag }}"
+          fi
+          NAME="boatmem-${TAG}-${{ matrix.target }}"
+          mkdir -p "dist/${NAME}"
+          cp "target/${{ matrix.target }}/release/${{ matrix.bin }}" "dist/${NAME}/"
+          cp LICENSE COMMERCIAL.md THIRD_PARTY_NOTICES.txt README.md "dist/${NAME}/"
+          tar -C dist -czf "dist/${NAME}.tar.gz" "${NAME}"
+
+      - name: Package Windows zip
+        if: matrix.archive == 'zip'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $Tag = $env:GITHUB_REF_NAME
+          if ($env:GITHUB_EVENT_NAME -eq "workflow_dispatch") {
+            $Tag = "${{ inputs.tag }}"
+          }
+          $Name = "boatmem-$Tag-${{ matrix.target }}"
+          New-Item -ItemType Directory -Force -Path "dist/$Name" | Out-Null
+          Copy-Item "target/${{ matrix.target }}/release/${{ matrix.bin }}" "dist/$Name/"
+          Copy-Item "LICENSE", "COMMERCIAL.md", "THIRD_PARTY_NOTICES.txt", "README.md" "dist/$Name/"
+          Compress-Archive -Path "dist/$Name/*" -DestinationPath "dist/$Name.zip" -Force
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: boatmem-${{ matrix.target }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+
+  publish:
+    name: Publish GitHub Release & Homebrew Formula
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS and Homebrew formula
+        shell: bash
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            TAG="${{ inputs.tag }}"
+          fi
+          VERSION="${TAG#v}"
+          cd dist
+          sha256sum boatmem-*.tar.gz boatmem-*.zip | sort -k2 > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+          SHA_MAC_ARM="$(awk '/aarch64-apple-darwin\.tar\.gz$/ {print $1}' SHA256SUMS.txt)"
+          SHA_MAC_X64="$(awk '/x86_64-apple-darwin\.tar\.gz$/ {print $1}' SHA256SUMS.txt)"
+          SHA_LIN_ARM="$(awk '/aarch64-unknown-linux-gnu\.tar\.gz$/ {print $1}' SHA256SUMS.txt)"
+          SHA_LIN_X64="$(awk '/x86_64-unknown-linux-gnu\.tar\.gz$/ {print $1}' SHA256SUMS.txt)"
+
+          cat > boatmem.rb <<EOF
+          class Boatmem < Formula
+            desc "Evidence-first bitemporal local MCP memory and offline topic compiler"
+            homepage "https://github.com/${REPO}"
+            version "${VERSION}"
+            license "AGPL-3.0-only"
+
+            on_macos do
+              if Hardware::CPU.arm?
+                url "https://github.com/${REPO}/releases/download/${TAG}/boatmem-${TAG}-aarch64-apple-darwin.tar.gz"
+                sha256 "${SHA_MAC_ARM}"
+              else
+                url "https://github.com/${REPO}/releases/download/${TAG}/boatmem-${TAG}-x86_64-apple-darwin.tar.gz"
+                sha256 "${SHA_MAC_X64}"
+              end
+            end
+
+            on_linux do
+              if Hardware::CPU.arm?
+                url "https://github.com/${REPO}/releases/download/${TAG}/boatmem-${TAG}-aarch64-unknown-linux-gnu.tar.gz"
+                sha256 "${SHA_LIN_ARM}"
+              else
+                url "https://github.com/${REPO}/releases/download/${TAG}/boatmem-${TAG}-x86_64-unknown-linux-gnu.tar.gz"
+                sha256 "${SHA_LIN_X64}"
+              end
+            end
+
+            def install
+              bin.install "boatmem"
+            end
+
+            test do
+              assert_match "boatmem", shell_output("#{bin}/boatmem --version")
+            end
+          end
+          EOF
+
+      - name: Create or update GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            TAG="${{ inputs.tag }}"
+          fi
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" dist/boatmem-*.tar.gz dist/boatmem-*.zip dist/SHA256SUMS.txt dist/boatmem.rb --clobber
+          else
+            gh release create "${TAG}" dist/boatmem-*.tar.gz dist/boatmem-*.zip dist/SHA256SUMS.txt dist/boatmem.rb \
+              --title "BoatMem ${TAG}" \
+              --generate-notes
+          fi

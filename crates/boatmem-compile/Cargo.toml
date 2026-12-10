@@ -1,0 +1,11 @@
+[package]
+name = "boatmem-compile"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+boatmem-protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+boatmem-store.workspace = true

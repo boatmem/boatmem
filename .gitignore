@@ -1,0 +1,25 @@
+# Target and build artifacts
+/target
+**/*.rs.bk
+*.pdb
+
+# Local runtime databases and scratch exports
+*.db
+*.db-wal
+*.db-shm
+.*.db.lock
+*.sqlite
+*.sqlite3
+.boatmem/
+.verimem/
+dist/
+tmp/
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+__pycache__/
+*.pyc

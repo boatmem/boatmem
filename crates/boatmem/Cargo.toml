@@ -1,0 +1,23 @@
+[package]
+name = "boatmem"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+boatmem-protocol.workspace = true
+boatmem-store.workspace = true
+boatmem-compile.workspace = true
+boatmem-search.workspace = true
+boatmem-mcp.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+clap.workspace = true
+tiny_http.workspace = true
+uuid.workspace = true
+percent-encoding.workspace = true
+ureq.workspace = true
+
+[dev-dependencies]
+rusqlite.workspace = true

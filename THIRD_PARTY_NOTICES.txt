@@ -3,7 +3,7 @@ THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
 
 BoatMem (v0.1.0) incorporates the following 133 third-party Rust crates
 resolved from Cargo.lock. All listed dependencies are licensed under permissive
-licenses compatible with GNU AGPL-3.0-only and commercial dual licensing.
+licenses compatible with GNU AGPL-3.0-only.
 
 - aead 0.5.2 | License: MIT OR Apache-2.0
   Authors: RustCrypto Developers

@@ -67,7 +67,7 @@ jobs:
           NAME="boatmem-${TAG}-${{ matrix.target }}"
           mkdir -p "dist/${NAME}"
           cp "target/${{ matrix.target }}/release/${{ matrix.bin }}" "dist/${NAME}/"
-          cp LICENSE COMMERCIAL.md THIRD_PARTY_NOTICES.txt README.md "dist/${NAME}/"
+          cp LICENSE THIRD_PARTY_NOTICES.txt README.md "dist/${NAME}/"
           tar -C dist -czf "dist/${NAME}.tar.gz" "${NAME}"
 
       - name: Package Windows zip
@@ -82,7 +82,7 @@ jobs:
           $Name = "boatmem-$Tag-${{ matrix.target }}"
           New-Item -ItemType Directory -Force -Path "dist/$Name" | Out-Null
           Copy-Item "target/${{ matrix.target }}/release/${{ matrix.bin }}" "dist/$Name/"
-          Copy-Item "LICENSE", "COMMERCIAL.md", "THIRD_PARTY_NOTICES.txt", "README.md" "dist/$Name/"
+          Copy-Item "LICENSE", "THIRD_PARTY_NOTICES.txt", "README.md" "dist/$Name/"
           Compress-Archive -Path "dist/$Name/*" -DestinationPath "dist/$Name.zip" -Force
 
       - name: Upload artifact

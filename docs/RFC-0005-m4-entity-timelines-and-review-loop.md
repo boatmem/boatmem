@@ -6,7 +6,7 @@
 
 ## 1. Motivation & Design Goals
 
-M3 established record-level verifiable retrieval (`RecordOccurrence`), compact contentless indexing (`INDEX_SCHEMA = 4`), and zero-leak topic-scoped export (`ScopeSeal`). However, production ledgers still start with zero structured entities, candidates, or rulings. M4 activates the live human-adjudicated memory loop across three open-core primitives:
+M3 established record-level verifiable retrieval (`RecordOccurrence`), compact contentless indexing (`INDEX_SCHEMA = 4`), and zero-leak topic-scoped export (`ScopeSeal`). However, production ledgers still start with zero structured entities, candidates, or rulings. M4 activates the live human-adjudicated memory loop across three core primitives:
 
 1. **Cross-Topic Entity & Person Timelines**: Link `RecordOccurrence` units to opaque `EntityRef` identities with scoped aliases, explicit roles (`speaker` vs `mentioned`), and explicit attribution grades (`confirmed | source_reported | inferred`), queryable across topics strictly under `(valid_at, known_seq)` visibility and independent attribution retraction.
 2. **Hardened Candidate Review & Server-Computed Impact Preview**: Require explicit `epistemic_level` on v4 candidate submissions, prevent hearsay/unverified claims from staging authorizing decisions, support `occurrence_id`-anchored evidence, and compute deterministic `before_state -> after_state` previews directly from hashed staged rows.

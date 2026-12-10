@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Builds On**: `RFC-0001` (M0), `RFC-0002` (M1)
-- **Scope**: Strictly open-core generic engine features in `boatmem`. Zero private endpoints, keys, or personal fixtures.
+- **Scope**: Strictly generic engine features in `boatmem`. Zero private endpoints, keys, or personal fixtures.
 
 ---
 

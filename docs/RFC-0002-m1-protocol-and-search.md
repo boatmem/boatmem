@@ -2,7 +2,7 @@
 
 - **Status**: Accepted (Driven by real-world shadow drill on messy multi-source Chinese dossiers)
 - **Builds On**: `RFC-0001` (`boatmem` M0)
-- **Scope**: Strictly generic open-core capabilities (zero private business logic or personal fixtures in repo).
+- **Scope**: Strictly generic open-source capabilities (zero private business logic or personal fixtures in repo).
 
 ---
 

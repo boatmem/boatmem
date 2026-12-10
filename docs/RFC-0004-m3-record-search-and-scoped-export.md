@@ -1,6 +1,6 @@
 # RFC-0004: M3 — Record-Level Verifiable Retrieval, Compact Search Index v4, Natural-Language Queries, & Topic-Scoped Export
 
-- **Status**: Accepted (Implementation Target for M3; archival note: `v0.1.0` shipped under GNU AGPL-3.0-only + Commercial Dual License, superseding the pre-release Apache-2.0 SHA-256 note in §1/§8 below)
+- **Status**: Accepted (Implementation Target for M3; archival note: `v0.1.0` shipped under GNU AGPL-3.0-only, superseding the pre-release Apache-2.0 SHA-256 note in §1/§8 below)
 - **Scope**: `boatmem-protocol`, `boatmem-store`, `boatmem-search`, `boatmem-compile`, `boatmem-mcp`, `boatmem` CLI & Web
 - **Compatibility**: Preserves v1 and v2 ledger read/replay/verify and full-prefix bundle verification unchanged.
 
@@ -164,7 +164,7 @@ Solving the multi-topic blob-leakage blocker without weakening offline cryptogra
 
 ## 8. Acceptance Gates
 
-1. **License & Cleanliness**: `LICENSE` SHA-256 matches official ASF Apache-2.0 (`c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08`); zero private data/paths/nouns in open-core repo.
+1. **License & Cleanliness**: `LICENSE` SHA-256 matches official ASF Apache-2.0 (`c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08`); zero private data/paths/nouns in public repo.
 2. **Backward Compatibility**: All existing v1/v2 tests and full-prefix checkpoint tests pass unchanged.
 3. **Record Precision & Deduplication**: Zero cross-record false `100%` hits; 6-topic duplicate record collapses to 1 hit carrying all 6 visible topic tags; natural Chinese sentence queries return relevant records without manual keyword rewriting; retracted occurrences never leak in `Mode::Current`.
 4. **Index Compaction**: Lexical `search.db` <= 3× raw text on multi-topic log corpus (verified via physical SQLite size).

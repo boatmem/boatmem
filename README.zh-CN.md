@@ -6,7 +6,7 @@
 离线可验证的双时态 AI Agent 记忆内核 · 0 写入 LLM Token · 零 Docker、零 GPU 即可运行。
 
 <p>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0%20%2B%20Commercial-blue.svg" alt="License: AGPL-3.0 + Commercial"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="License: GNU AGPL-3.0-only"></a>
   <a href="https://github.com/boatmem/boatmem/releases"><img src="https://img.shields.io/badge/release-v0.1.0-16a34a.svg" alt="Release v0.1.0"></a>
   <img src="https://img.shields.io/badge/LME--S%20retrieval-%231%20reported%20(97.66%25%20All%4010)-0d9488.svg" alt="LME-S Retrieval #1 Reported">
   <img src="https://img.shields.io/badge/binary-18%20MB%20Rust-orange.svg" alt="18 MB Rust Binary">
@@ -14,7 +14,7 @@
 </p>
 
 <p>
-  <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="docs/REFERENCE.md">CLI 与 Web 手册</a> · <a href="docs/README.md">代码架构与 RFC</a> · <a href="COMMERCIAL.md">商业授权</a>
+  <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="docs/REFERENCE.md">CLI 与 Web 手册</a> · <a href="docs/README.md">代码架构与 RFC</a>
 </p>
 
 <br/>
@@ -212,9 +212,6 @@ BoatMem 站在众多开源基建、论文作者与社区实践者的肩膀之上
 
 ## 许可协议
 
-BoatMem 采用 **双协议授权**：
+BoatMem 采用 **[GNU AGPL-3.0-only](LICENSE)** 开源协议发布。
 
-- **开源协议（[GNU AGPL-3.0-only](LICENSE)）**：个人使用、学术研究、评估测试及 AGPL-3.0 兼容开源项目完全免费。
-- **商业授权（[COMMERCIAL.md](COMMERCIAL.md)）**：如需集成进闭源商业产品，或在免除 AGPL-3.0 源码披露义务的前提下提供商业托管云 / SaaS 服务，请联系 `aboat0625@gmail.com`。
-
-另见：[TRADEMARKS.md](TRADEMARKS.md)、[CONTRIBUTING.md](CONTRIBUTING.md)（双协议 CLA 政策）、[SECURITY.md](SECURITY.md) 与 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。
+另见：[TRADEMARKS.md](TRADEMARKS.md)、[CONTRIBUTING.md](CONTRIBUTING.md)、[SECURITY.md](SECURITY.md) 与 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。

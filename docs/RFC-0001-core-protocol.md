@@ -1,7 +1,7 @@
 # RFC-0001: boatmem Core Protocol & Architecture (M0.1)
 
 - **Status**: Accepted (M0.1 Baseline, cross-checked via heterogeneous blind review)
-- **License**: GNU AGPL-3.0-only + Commercial Dual License (see [`LICENSE`](../LICENSE) and [`COMMERCIAL.md`](../COMMERCIAL.md); supersedes pre-release Apache-2.0 draft wording below)
+- **License**: GNU AGPL-3.0-only (see [`LICENSE`](../LICENSE); supersedes pre-release Apache-2.0 draft wording below)
 - **Target Runtime**: Single Rust binary (`boatmem`) + embedded SQLite (canonical ACID ledger) + disposable rebuildable search projection + stdio MCP + embedded local static Web review UI
 
 ---
@@ -148,17 +148,17 @@ Every read response returns `{store_id, valid_at_utc_us, known_seq, snapshot_roo
 
 MCP **never** exposes `approve`, raw SQL, arbitrary path reads/writes, or shell commands. Human approvals occur via local CLI (`boatmem review approve`) or local static Web UI (`boatmem serve-web`, bound to `127.0.0.1`), enforcing CAS on `(candidate_id, payload_sha256, expected_target_head)`.
 
-*(Security note: MCP boundary alone does not prevent a local agent that holds OS shell & write access to the SQLite file from invoking local CLI directly; stronger separation requires OS user isolation or user-present signing in future commercial/hardened tiers.)*
+*(Security note: MCP boundary alone does not prevent a local agent that holds OS shell & write access to the SQLite file from invoking local CLI directly; stronger separation requires OS user isolation or user-present signing in future hardened deployments.)*
 
-### 6.2 Cargo Workspace Layout & Open-Core Extension Boundary
+### 6.2 Cargo Workspace Layout & Extension Boundary
 
 | Crate | Responsibility & Dependency Rule |
 |---|---|
-| `boatmem-protocol` | Versioned types, canonical JSON (JCS-compatible), SHA-256, UTF-8 anchor rules, pure `as_of(D, K)` reducer, open-core extension traits (`SourceAdapter`, `CandidateRetriever`, `CheckpointAttestor`). Zero SQLite/MCP/HTTP deps. |
+| `boatmem-protocol` | Versioned types, canonical JSON (JCS-compatible), SHA-256, UTF-8 anchor rules, pure `as_of(D, K)` reducer, extension traits (`SourceAdapter`, `CandidateRetriever`, `CheckpointAttestor`). Zero SQLite/MCP/HTTP deps. |
 | `boatmem-store` | Canonical SQLite ledger, migrations, `BEGIN IMMEDIATE` writer, Merkle tx chain, idempotency, candidate/review CAS, read-only snapshot API. Depends on `boatmem-protocol`. |
 | `boatmem-compile` | Deterministic topic compiler, Markdown renderer, portable bundle export, offline `verify`. Depends on `boatmem-protocol` + snapshot traits (zero search dependency). |
 | `boatmem-search` | Separate disposable FTS5 trigram index, atomic rebuild, `< 3` char fallback, canonical post-filter verification. |
 | `boatmem-mcp` | JSON-RPC 2.0 stdio MCP server exposing the 5 tools over read-only + candidate submission services. |
 | `boatmem` | Single CLI binary (`init`, `demo-trap`, `import`, `state`, `search`, `review`, `compile`, `export`, `verify`, `index rebuild`, `serve --stdio`, `serve-web`) with embedded static HTML review page. |
 
-**Open-Core Guarantee**: Removing all commercial extensions, disconnecting the network, and deleting all search indices must still allow the Apache-2.0 `boatmem` binary to replay, compile, and pass `boatmem verify` on every exported bundle.
+**Offline Self-Contained Guarantee**: Disconnecting the network, removing optional extensions, and deleting all search indices must still allow the `boatmem` binary to replay, compile, and pass `boatmem verify` on every exported bundle.

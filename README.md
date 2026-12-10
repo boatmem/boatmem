@@ -6,7 +6,7 @@
 Offline-verifiable bitemporal AI agent memory · 0 write-time LLM tokens · Zero Docker or GPU required.
 
 <p>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0%20%2B%20Commercial-blue.svg" alt="License: AGPL-3.0 + Commercial"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="License: GNU AGPL-3.0-only"></a>
   <a href="https://github.com/boatmem/boatmem/releases"><img src="https://img.shields.io/badge/release-v0.1.0-16a34a.svg" alt="Release v0.1.0"></a>
   <img src="https://img.shields.io/badge/LME--S%20retrieval-%231%20reported%20(97.66%25%20All%4010)-0d9488.svg" alt="LME-S Retrieval #1 Reported">
   <img src="https://img.shields.io/badge/binary-18%20MB%20Rust-orange.svg" alt="18 MB Rust Binary">
@@ -14,7 +14,7 @@ Offline-verifiable bitemporal AI agent memory · 0 write-time LLM tokens · Zero
 </p>
 
 <p>
-  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="docs/REFERENCE.md">CLI &amp; Web Reference</a> · <a href="docs/README.md">Architecture &amp; RFCs</a> · <a href="COMMERCIAL.md">Commercial License</a>
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="docs/REFERENCE.md">CLI &amp; Web Reference</a> · <a href="docs/README.md">Architecture &amp; RFCs</a>
 </p>
 
 <br/>
@@ -212,11 +212,8 @@ BoatMem stands on the shoulders of open-source infrastructure, researchers, and 
 
 ---
 
-## Licensing
+## License
 
-BoatMem is **dual-licensed**:
+BoatMem is licensed under **[GNU AGPL-3.0-only](LICENSE)**.
 
-- **Open Source ([GNU AGPL-3.0-only](LICENSE))** — Free for personal use, academic research, evaluation, and AGPL-3.0-compatible open-source projects.
-- **Commercial License ([COMMERCIAL.md](COMMERCIAL.md))** — Required to embed BoatMem in proprietary/closed-source software or operate it in a commercial hosted service / SaaS without AGPL-3.0 source-disclosure obligations. Contact: `aboat0625@gmail.com`.
-
-See also [TRADEMARKS.md](TRADEMARKS.md), [CONTRIBUTING.md](CONTRIBUTING.md) (CLA policy), [SECURITY.md](SECURITY.md), and [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+See also [TRADEMARKS.md](TRADEMARKS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).

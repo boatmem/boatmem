@@ -9,14 +9,12 @@ We welcome:
 - **Benchmark replication reports** (please include exact commit/tag, dataset split, model/Reader version, and command)
 - **Feature proposals and protocol feedback**
 
-## Code Contributions & Dual-Licensing Policy (CLA Required)
+## Code Contributions & License
 
-BoatMem is dual-licensed under **GNU AGPL-3.0-only** and a **Commercial License** (see [LICENSE](LICENSE) and [COMMERCIAL.md](COMMERCIAL.md)).
+BoatMem is licensed under **GNU AGPL-3.0-only** (see [LICENSE](LICENSE)).
 
-To preserve clean copyright ownership for dual licensing:
-- **During `v0.1.0`**, the core repository is maintained by the project author and **unsolicited code PRs are not merged without a signed Contributor License Agreement (CLA)** granting dual-licensing rights.
 - Please open an Issue to discuss before investing time in a large pull request.
-- If a CLA process is enabled for your pull request, the maintainer will provide the CLA before merge.
+- Any contribution intentionally submitted for inclusion in BoatMem will be licensed under **GNU AGPL-3.0-only** without additional terms.
 
 ## Local Verification Gates
 

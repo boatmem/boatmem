@@ -28,6 +28,10 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --workspace
 ```
 
+## Maintainer Release Workflow
+
+Tagging a release (`git tag v0.1.0 && git push --tags`) triggers [.github/workflows/release.yml](.github/workflows/release.yml) to build prebuilt binaries for macOS (`arm64`/`x86_64`), Linux (`x86_64`/`aarch64`), and Windows (`x86_64`), publish `SHA256SUMS.txt`, and generate a ready-to-publish Homebrew `boatmem.rb` formula.
+
 ## Privacy & Synthetic Fixture Rule
 
 Use **synthetic test fixtures and demo evidence only**. Never submit private chat exports, restricted datasets, real user credentials, screenshots of private data, or real company records. Retain all required third-party license and attribution notices.

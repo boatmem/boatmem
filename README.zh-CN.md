@@ -2,19 +2,19 @@
 
 # BoatMem（舟忆）
 
-**公开披露检索 SOTA（LongMemEval-S `Hit@1 95.74%` · `Strict R@10 99.05%` · `All@10 97.66%` · `MRR@10 0.9755` 四项公开第 1）——单个 18 MB Rust 二进制。**  
-离线可验证的双时态 AI Agent 记忆内核 · 0 写入 LLM Token · 零 Docker、零 GPU 即可运行。
+**离线可验证的双时态 AI Agent 记忆内核——单个 18 MB Rust 二进制。**  
+0 写入 LLM Token · 零 Docker、零 GPU · LongMemEval-S `All@10 97.66%`（无重排 `94.3 ms` 达 `97.45%`）· 中文 `PerLTQA-ZH` 纯 CPU `2.75 ms` 达 `94.43% Hit@10`。
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="License: GNU AGPL-3.0-only"></a>
   <a href="https://github.com/boatmem/boatmem/releases"><img src="https://img.shields.io/badge/release-v0.1.0-16a34a.svg" alt="Release v0.1.0"></a>
-  <img src="https://img.shields.io/badge/LME--S%20retrieval-%231%20reported%20(97.66%25%20All%4010)-0d9488.svg" alt="LME-S Retrieval #1 Reported">
+  <a href="eval/README.md"><img src="https://img.shields.io/badge/LME--S%20All%4010-97.66%25-0d9488.svg" alt="LongMemEval-S All@10 97.66%"></a>
   <img src="https://img.shields.io/badge/binary-18%20MB%20Rust-orange.svg" alt="18 MB Rust Binary">
   <img src="https://img.shields.io/badge/MCP-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-6366f1.svg" alt="MCP Compatible">
 </p>
 
 <p>
-  <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="docs/REFERENCE.md">CLI 与 Web 手册</a> · <a href="docs/README.md">代码架构与 RFC</a>
+  <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="eval/README.md">复现评测脚本</a> · <a href="docs/REFERENCE.md">CLI 与 Web 手册</a> · <a href="docs/README.md">代码架构与 RFC</a>
 </p>
 
 <br/>
@@ -92,11 +92,11 @@ cargo test --locked -p boatmem --test acceptance
 
 ---
 
-## 公开评测成绩（`v0.1.0` · 纯检索 SOTA 与 5,657 题三英一中端到端）
+## 公开评测成绩（`v0.1.0` · 0-LLM 纯检索与 5,657 题三英一中端到端）
 
-### 1. 纯 0-LLM 检索横向榜单 — LongMemEval-S 四项指标公开第 1（100% 不依赖 Reader）
+### 1. 纯 0-LLM 检索横向对比（100% 不依赖 Reader · [通过 `eval/` 一键复现](eval/README.md)）
 
-端到端问答得分受 Reader 模型强弱影响，而**纯检索召回与 Reader 完全无关**。在目前公开披露完整检索明细的系统中（**LongMemEval-S 470 道有证据题，Session 级**），BoatMem 在 **0 次写入 LLM 调用**下拿下 **`Hit@1`、`Strict R@10`、`All@10`、`MRR@10` 四项公开第 1**，并列 `Hit@5 / Hit@10` 榜首：
+端到端问答得分受 Reader 模型强弱影响，而**纯检索召回与 Reader 完全无关**。以下为公开披露完整检索明细的系统在 **LongMemEval-S（470 道有证据题，Session 级）** 与 **0 次写入 LLM 调用**下的实测对比：
 
 | 系统（公开完整检索明细） | 写入 LLM | Hit@1 | Hit@5 | Strict R@5 | Strict R@10 | All@5 | **All@10** | **MRR@10** | 延迟 p50 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -165,7 +165,7 @@ cargo test --locked -p boatmem --test acceptance
 | ↳ 长程理解 (LRU) | 171 | — | **45.46%** | `detective_qa` **57.75%** (`71/71`) · `infbench_sum` **33.17%** (`100/100`，Fluency **97.0%**) |
 | ↳ 测试时学习 (TTL) | 700 | — | **54.86%** | 5 项 ICL MCC **91.80%** · ReDial `R@5` **17.92%** (`R@10` **26.17%**) |
 
-> **Reader 模型影响与公平性说明**：端到端 QA 使用前沿推理 Reader（`gpt-6.2-sol`）与异构三裁判裁决（`grok-4.7` + `gpt-6.2-astra` + 争议题盲审 `gemini-4-neon`）。Reader 强弱对端到端得分影响显著，与 `gpt-4o-mini` / `gpt-4.1-mini` 文献基线横向对比时请注意口径差异。纯 0-LLM 检索指标 100% 不依赖 Reader。公开评测复现脚本正在独立打包发布。
+> **Reader 模型影响与公平性说明**：端到端 QA 使用前沿推理 Reader（`gpt-6.2-sol`）与异构三裁判裁决（`grok-4.7` + `gpt-6.2-astra` + 争议题盲审 `gemini-4-neon`）。Reader 强弱对端到端得分影响显著，与 `gpt-4o-mini` / `gpt-4.1-mini` 文献基线横向对比时请注意口径差异。纯 0-LLM 检索指标 100% 不依赖 Reader，可直接通过 [`eval/reproduce_retrieval.py`](eval/reproduce_retrieval.py) 复现（见 [`eval/README.md`](eval/README.md)）。
 
 </details>
 
@@ -190,12 +190,11 @@ flowchart LR
 
 ---
 
-## 文档、已知局限与路线图
+## 文档、已知局限与近期收敛重点
 
-- **进阶文档**：[CLI / MCP / Web 与硬遗忘完整手册](docs/REFERENCE.md) · [6-Crate 代码架构与 RFC 归档 (`RFC-0001`–`0009`)](docs/README.md) · [Schema 兼容性承诺 (`v1–v5`)](docs/COMPATIBILITY.md) · [管道集成示例](examples/)
-- **`v0.1.0` 已知局限**：无条件 32 候选重排约增加 2.6s 延迟（无重排仅 `94 ms`）；超长单文档库存在尾延迟；LoCoMo 轮次级召回（`dia_fused All@10 = 57.75%`）与 `PerLTQA-ZH` 极短人物档案卡（`Hit@5 52.38%`）仍有提升空间（计划通过固定 `pinned_profile` 槽位补齐）；轻量 Reader 对照与公开复测脚本排在下一波补齐。
-- **`v0.1.5`**：置信度门控重排（`<80 ms` p50 快车道）、`exclude_sessions` 无重复翻页、轻量确定性实体图（`PPR`）与大库尾延迟优化。
-- **`v0.2.0`**：可选能力隔离异步反思（`RFC-0008`）与原生多模态原件直达（音频毫秒区间、PDF `bbox`、视觉向量、加密原件库与两跳 MCP 证据核验）。
+- **进阶文档**：[公开检索评测复现（`eval/`）](eval/README.md) · [CLI / MCP / Web 与硬遗忘完整手册](docs/REFERENCE.md) · [6-Crate 代码架构与 RFC 归档 (`RFC-0001`–`0009`)](docs/README.md) · [Schema 兼容性承诺 (`v1–v5`)](docs/COMPATIBILITY.md) · [管道集成示例](examples/)
+- **`v0.1.0` 已知局限**：无条件 32 候选重排约增加 2.6s 延迟（无重排仅 `94 ms`）；超长单文档库存在尾延迟；LoCoMo 轮次级召回（`dia_fused All@10 = 57.75%`）与 `PerLTQA-ZH` 极短人物档案卡（`Hit@5 52.38%`）仍有提升空间。
+- **近期重点（`v0.1.x`）**：置信度门控重排（`<100 ms` p50 快车道）、轻量 Reader（`gpt-4o-mini` / `gpt-4.1-mini`）端到端对照实验、超长单文档尾延迟修复，以及崩溃与并发恢复压力测试。
 
 ---
 

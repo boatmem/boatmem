@@ -2,19 +2,19 @@
 
 # BoatMem（舟忆）
 
-**SOTA 0-LLM retrieval (`#1` reported on LongMemEval-S `Hit@1 95.74%` · `Strict R@10 99.05%` · `All@10 97.66%` · `MRR@10 0.9755`) in a single 18 MB Rust binary.**  
-Offline-verifiable bitemporal AI agent memory · 0 write-time LLM tokens · Zero Docker or GPU required.
+**Offline-verifiable bitemporal AI agent memory in one 18 MB Rust binary.**  
+0 write-time LLM tokens · Zero Docker or GPU required · LongMemEval-S `97.66% All@10` (`97.45%` at `94.3 ms` no-rerank) · PerLTQA-ZH `94.43% Hit@10` at `2.75 ms` CPU.
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="License: GNU AGPL-3.0-only"></a>
   <a href="https://github.com/boatmem/boatmem/releases"><img src="https://img.shields.io/badge/release-v0.1.0-16a34a.svg" alt="Release v0.1.0"></a>
-  <img src="https://img.shields.io/badge/LME--S%20retrieval-%231%20reported%20(97.66%25%20All%4010)-0d9488.svg" alt="LME-S Retrieval #1 Reported">
+  <a href="eval/README.md"><img src="https://img.shields.io/badge/LME--S%20All%4010-97.66%25-0d9488.svg" alt="LongMemEval-S All@10 97.66%"></a>
   <img src="https://img.shields.io/badge/binary-18%20MB%20Rust-orange.svg" alt="18 MB Rust Binary">
   <img src="https://img.shields.io/badge/MCP-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-6366f1.svg" alt="MCP Compatible">
 </p>
 
 <p>
-  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="docs/REFERENCE.md">CLI &amp; Web Reference</a> · <a href="docs/README.md">Architecture &amp; RFCs</a>
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="eval/README.md">Reproduce Benchmarks</a> · <a href="docs/REFERENCE.md">CLI &amp; Web Reference</a> · <a href="docs/README.md">Architecture &amp; RFCs</a>
 </p>
 
 <br/>
@@ -92,12 +92,12 @@ cargo test --locked -p boatmem --test acceptance
 
 ---
 
-## Benchmarks (`v0.1.0` · SOTA 0-LLM Retrieval & 5,657q Bilingual End-to-End)
+## Benchmarks (`v0.1.0` · 0-LLM Retrieval & 5,657q Bilingual End-to-End)
 
 <!-- BOATMEM_RESULTS:readme:START -->
-### 1. Pure 0-LLM Retrieval Leaderboard — `#1` Reported on LongMemEval-S (Reader-Independent)
+### 1. Pure 0-LLM Retrieval Comparison (Reader-Independent · [Reproduce via `eval/`](eval/README.md))
 
-Unlike end-to-end QA (which varies with Reader LLM strength), **pure retrieval recall is 100% Reader-independent**. Across publicly disclosed full retrieval benchmarks on **LongMemEval-S (470 answerable questions, session-level)**, BoatMem ranks **`#1` on four core metrics (`Hit@1`, `Strict R@10`, `All@10`, `MRR@10`)** and ties `#1` on `Hit@5 / Hit@10` — with **0 write-time LLM calls**:
+Unlike end-to-end QA (which varies with Reader LLM strength), **pure retrieval recall is 100% Reader-independent**. Across publicly disclosed full retrieval runs on **LongMemEval-S (470 answerable questions, session-level)** with **0 write-time LLM calls**:
 
 | System (Public Full Retrieval Disclosure) | Write LLM | Hit@1 | Hit@5 | Strict R@5 | Strict R@10 | All@5 | **All@10** | **MRR@10** | Latency p50 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -166,7 +166,7 @@ Unlike end-to-end QA (which varies with Reader LLM strength), **pure retrieval r
 | ↳ Long-Range Understanding (LRU) | 171 | — | **45.46%** | `detective_qa` **57.75%** (`71/71`) · `infbench_sum` **33.17%** (`100/100`, Fluency **97.0%**) |
 | ↳ Test-Time Learning (TTL) | 700 | — | **54.86%** | 5-ICL MCC **91.80%** · ReDial `R@5` **17.92%** (`R@10` **26.17%**) |
 
-> **Reader Effect & Fairness Disclosure**: End-to-end QA numbers above use a frontier reasoning Reader (`gpt-6.2-sol`) with heterogeneous multi-judge adjudication (`grok-4.7` + `gpt-6.2-astra` + blind 3rd judge `gemini-4-neon` on disputes). Reader strength materially affects end-to-end QA accuracy; compare with `gpt-4o-mini` / `gpt-4.1-mini` literature baselines accordingly. Pure 0-LLM retrieval metrics are 100% Reader-independent. Public benchmark replay scripts are being packaged next.
+> **Reader Effect & Fairness Disclosure**: End-to-end QA numbers above use a frontier reasoning Reader (`gpt-6.2-sol`) with heterogeneous multi-judge adjudication (`grok-4.7` + `gpt-6.2-astra` + blind 3rd judge `gemini-4-neon` on disputes). Reader strength materially affects end-to-end QA accuracy; compare with `gpt-4o-mini` / `gpt-4.1-mini` literature baselines accordingly. Pure 0-LLM retrieval metrics are 100% Reader-independent and directly reproducible via [`eval/reproduce_retrieval.py`](eval/reproduce_retrieval.py) (see [`eval/README.md`](eval/README.md)).
 
 </details>
 <!-- BOATMEM_RESULTS:readme:END -->
@@ -192,12 +192,11 @@ flowchart LR
 
 ---
 
-## Documentation, Known Limits & Roadmap
+## Documentation, Known Limits & Next Focus
 
-- **Deep Docs**: [CLI, MCP, Web & Hard-Forget Reference](docs/REFERENCE.md) · [6-Crate Codebase & RFC Archive (`RFC-0001`–`0009`)](docs/README.md) · [Schema Compatibility (`v1–v5`)](docs/COMPATIBILITY.md) · [Pipe Examples](examples/)
-- **Known `v0.1.0` limits**: unconditional 32-candidate reranking adds ~2.6s latency vs. `94 ms` no-rerank; very long single-document corpora have high tail latency; LoCoMo turn-level recall (`dia_fused All@10 = 57.75%`) and `PerLTQA-ZH` short `profile` cards (`Hit@5 52.38%`) have clear headroom (planned via `pinned_profile` slots); smaller-Reader controlled runs and public benchmark replay scripts are up next.
-- **`v0.1.5`**: confidence-gated reranking (`<80 ms` p50 fast path), `exclude_sessions` zero-duplicate pagination, lightweight deterministic entity graph (`PPR`), and tail-latency fixes.
-- **`v0.2.0`**: optional isolated async reflection (`RFC-0008`) and native multimodal verbatim witnesses (audio `ms` spans, PDF `bbox`, image embeddings, encrypted asset vault, and two-hop MCP grounding).
+- **Deep Docs**: [Benchmark Reproduction (`eval/`)](eval/README.md) · [CLI, MCP, Web & Hard-Forget Reference](docs/REFERENCE.md) · [6-Crate Codebase & RFC Archive (`RFC-0001`–`0009`)](docs/README.md) · [Schema Compatibility (`v1–v5`)](docs/COMPATIBILITY.md) · [Pipe Examples](examples/)
+- **Known `v0.1.0` limits**: unconditional 32-candidate reranking adds ~2.6s latency vs. `94 ms` no-rerank; very long single-document corpora have high tail latency; LoCoMo turn-level recall (`dia_fused All@10 = 57.75%`) and `PerLTQA-ZH` short `profile` cards (`Hit@5 52.38%`) have clear headroom.
+- **Near-term focus (`v0.1.x`)**: confidence-gated reranking (`<100 ms` p50 fast path), smaller-Reader controlled end-to-end ablations (`gpt-4o-mini` / `gpt-4.1-mini`), long-document tail-latency fixes, and crash/concurrency recovery stress tests.
 
 ---
 

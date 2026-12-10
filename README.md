@@ -92,7 +92,7 @@ cargo test --locked -p boatmem --test acceptance
 
 ---
 
-## Benchmarks (`v0.1.0` · SOTA 0-LLM Retrieval & 5,157q End-to-End)
+## Benchmarks (`v0.1.0` · SOTA 0-LLM Retrieval & 5,657q Bilingual End-to-End)
 
 <!-- BOATMEM_RESULTS:readme:START -->
 ### 1. Pure 0-LLM Retrieval Leaderboard — `#1` Reported on LongMemEval-S (Reader-Independent)
@@ -110,15 +110,16 @@ Unlike end-to-end QA (which varies with Reader LLM strength), **pure retrieval r
 
 > Even **without reranking** (`facts_hybrid`, **`94.3 ms` p50**), BoatMem hits **`99.79% Hit@10`** and **`97.45% All@10`**, surpassing both Recallium (`96.8%`) and MemHouse 2.0 (`97.2%`) on full-evidence recall.  
 > - **LoCoMo-10 (1,536 answerable, session-level)**: `session_fused` reaches **`93.75% Hit@5` · `81.71% All@5` · `89.13% All@10`** (`131.7 ms` p50 vs. MemHouse 2.0 `90.1% / 78.8% / 87.6%`).  
-> - **Chinese `PerLTQA-ZH` (8,593 QA · 141 characters · 0-LLM)**: pure CPU FTS5 (**Tier 0, 0 GPU, 0 embeddings**) hits **`92.87% Hit@5` · `94.43% Hit@10`** at **`2.75 ms` p50**; Hybrid (`WeMM-2B`) hits **`96.03% Hit@10`** at **`3.45 ms` p50** (`social_relationship 99.67%`, `events 97.82%`); even pooling all 141 characters into one global hard store holds **`91.47% Hit@10`** (`43.4 ms` p50).
+> - **Chinese `PerLTQA-ZH` (8,593 QA · 141 characters · 0-LLM)**: pure CPU FTS5 (**Tier 0, 0 GPU, 0 embeddings**) hits **`92.87% Hit@5` · `94.43% Hit@10`** at **`2.75 ms` p50** (already beating the PerLTQA SIGHAN-10 Table 5 baselines: BM25 `89.5%`, DPR `91.9%`); Hybrid (`WeMM-2B`) hits **`96.03% Hit@10`** at **`3.45 ms` p50** (`social_relationship 99.67%`, `events 97.82%`); with rerank on 500q stratified QA, **`Hit@5 = 94.00%` · `Hit@10 = 96.80%`**.
 
-### 2. End-to-End Public Benchmarks (5,157 / 5,157 Questions · 0 Errors · 0-LLM Write)
+### 2. End-to-End Public Benchmarks (5,657 / 5,657 Questions · 3 EN + 1 ZH · 0 Errors · 0-LLM Write)
 
 | Benchmark | Questions | **Headline Result** | Key Verification |
 | --- | ---: | ---: | --- |
-| **LongMemEval-S (End-to-End)** | 500 | **92.00%** (`460/500`, 3-Judge) | Unseen 458q blind split **91.92%** (0 overfit) · strict single judge `grok-4.7` **90.00%** |
-| **LoCoMo-10 (All Cat 1–5)** | 1,986 | **86.51%** (`1,718/1,986`, 3-Judge) | Cat 5 Adversarial **91.70%** (det. abstain `90.81%`) · Cat 1–4 **85.00%** · unseen `conv_1..9` **86.40%** |
-| **MemoryAgentBench (4 Pillars)** | 2,671 | **AR `87.47%`** · **CR `84.13%`** | Full 2,671q avg **67.98%** · paper-aligned 2,071q **64.57% (`R@5`) / 65.61% (`R@10`)** · zero cheats |
+| **LongMemEval-S (EN)** | 500 | **92.00%** (`460/500`, 3-Judge) | Unseen 458q blind split **91.92%** (0 overfit) · strict single judge `grok-4.7` **90.00%** |
+| **PerLTQA-ZH (ZH · Stratified)** | 500 | **89.00%** (`445/500`, 3-Judge) | Wilson 95% CI `[85.95%, 91.45%]` · strict official substring **MAR `73.86%`** · `events` **92.75%**, `dialogues` **87.27%** |
+| **LoCoMo-10 (EN · All Cat 1–5)** | 1,986 | **86.51%** (`1,718/1,986`, 3-Judge) | Cat 5 Adversarial **91.70%** (det. abstain `90.81%`) · Cat 1–4 **85.00%** · unseen `conv_1..9` **86.40%** |
+| **MemoryAgentBench (EN · 4 Pillars)** | 2,671 | **AR `87.47%`** · **CR `84.13%`** | Full 2,671q avg **67.98%** · paper-aligned 2,071q **64.57% (`R@5`) / 65.61% (`R@10`)** · zero cheats |
 
 <details>
 <summary><strong>Full 11-column pure retrieval table, complete 4-pillar breakdown &amp; Reader fairness disclosure</strong></summary>
@@ -140,6 +141,16 @@ Unlike end-to-end QA (which varies with Reader LLM strength), **pure retrieval r
 | **Per-Protagonist Official** (Hybrid `WeMM-2B`) | 8,593 | 61.32% | 92.26% | **96.03%** | 0.7469 | 0.7876 | **3.45 / 4.10 ms** |
 | **Global 141-Char Hard Store** (`Tier 0` Pure CPU FTS5) | 8,593 | **64.04%** | **88.56%** | **91.47%** | **0.7475** | **0.7795** | **43.4 / 117.4 ms** |
 | **Global 141-Char Hard Store** (Hybrid `WeMM-2B`) | 8,593 | 54.92% | 85.42% | 90.79% | 0.6803 | 0.7188 | 46.0 / 121.5 ms |
+
+#### Chinese End-to-End QA Breakdown: `PerLTQA-ZH` (500q Stratified · 0-LLM Write · 3-Judge Blind Jury)
+
+| Section | Questions | Rerank Hit@5 | Rerank Hit@10 | Official MAR | J1 (`grok-4.7`) | J2 (`gpt-6.2-astra`) | **3-Judge Jury** |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `events` | 262 | **95.42%** | **97.71%** | **78.25%** | 85.88% | 91.98% | **92.75%** (`243/262`) |
+| `dialogues` | 165 | **95.76%** | **96.36%** | 73.57% | 84.24% | 84.85% | **87.27%** (`144/165`) |
+| `social_relationship` | 52 | **98.08%** | **100.00%** | 59.46% | 76.92% | 86.54% | **82.69%** (`43/52`) |
+| `profile` | 21 | 52.38% | 80.95% | 57.14% | 66.67% | 71.43% | **71.43%** (`15/21`) |
+| **Total** | **500** | **94.00%** | **96.80%** | **73.86%** | **83.60%** | **88.20%** | **89.00%** (`445/500`, `κ=0.712`) |
 
 #### Full Tier 1 End-to-End Breakdown (`tencent/WeMM-Embedding-2B` + `Qwen/Qwen3-Reranker-0.6B` + deterministic `cortex.db`)
 
@@ -184,7 +195,7 @@ flowchart LR
 ## Documentation, Known Limits & Roadmap
 
 - **Deep Docs**: [CLI, MCP, Web & Hard-Forget Reference](docs/REFERENCE.md) · [6-Crate Codebase & RFC Archive (`RFC-0001`–`0009`)](docs/README.md) · [Schema Compatibility (`v1–v5`)](docs/COMPATIBILITY.md) · [Pipe Examples](examples/)
-- **Known `v0.1.0` limits**: unconditional 32-candidate reranking adds ~2.6s latency vs. `94 ms` no-rerank; very long single-document corpora have high tail latency; LoCoMo turn-level recall (`dia_fused All@10 = 57.75%`) and `PerLTQA-ZH` profile queries have room to grow; `PerLTQA-ZH` end-to-end QA, smaller-Reader baselines, and public benchmark replay scripts are up next.
+- **Known `v0.1.0` limits**: unconditional 32-candidate reranking adds ~2.6s latency vs. `94 ms` no-rerank; very long single-document corpora have high tail latency; LoCoMo turn-level recall (`dia_fused All@10 = 57.75%`) and `PerLTQA-ZH` short `profile` cards (`Hit@5 52.38%`) have clear headroom (planned via `pinned_profile` slots); smaller-Reader controlled runs and public benchmark replay scripts are up next.
 - **`v0.1.5`**: confidence-gated reranking (`<80 ms` p50 fast path), `exclude_sessions` zero-duplicate pagination, lightweight deterministic entity graph (`PPR`), and tail-latency fixes.
 - **`v0.2.0`**: optional isolated async reflection (`RFC-0008`) and native multimodal verbatim witnesses (audio `ms` spans, PDF `bbox`, image embeddings, encrypted asset vault, and two-hop MCP grounding).
 

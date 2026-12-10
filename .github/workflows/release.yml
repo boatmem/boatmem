@@ -171,10 +171,10 @@ jobs:
           if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
             TAG="${{ inputs.tag }}"
           fi
-          if gh release view "${TAG}" >/dev/null 2>&1; then
-            gh release upload "${TAG}" dist/boatmem-*.tar.gz dist/boatmem-*.zip dist/SHA256SUMS.txt dist/boatmem.rb --clobber
+          if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" --repo "${GITHUB_REPOSITORY}" dist/boatmem-*.tar.gz dist/boatmem-*.zip dist/SHA256SUMS.txt dist/boatmem.rb --clobber
           else
-            gh release create "${TAG}" dist/boatmem-*.tar.gz dist/boatmem-*.zip dist/SHA256SUMS.txt dist/boatmem.rb \
+            gh release create "${TAG}" --repo "${GITHUB_REPOSITORY}" dist/boatmem-*.tar.gz dist/boatmem-*.zip dist/SHA256SUMS.txt dist/boatmem.rb \
               --title "BoatMem ${TAG}" \
               --generate-notes
           fi

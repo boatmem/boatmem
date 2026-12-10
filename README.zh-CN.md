@@ -199,6 +199,17 @@ flowchart LR
 
 ---
 
+## 致谢（Acknowledgements）
+
+BoatMem 站在众多开源基建、论文作者与社区实践者的肩膀之上：
+
+- **底层基建与开源模型**：[Rust](https://www.rust-lang.org/) 社区（`rusqlite`、`serde`、`clap`、`sha2`、`chacha20poly1305`、`zeroize`）、[SQLite 与 FTS5](https://www.sqlite.org/)、腾讯 [`WeMM-Embedding-2B`](https://huggingface.co/tencent/WeMM-Embedding-2B)、阿里 [`Qwen3-Reranker-0.6B`](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B)、[Anthropic MCP](https://modelcontextprotocol.io/) 与 [Ollama](https://ollama.com/)。
+- **公开评测标尺与透明同行**：[LongMemEval](https://arxiv.org/abs/2410.10813)、[LoCoMo](https://arxiv.org/abs/2402.17753)、[MemoryAgentBench](https://arxiv.org/abs/2507.05257) 与 [PerLTQA](https://aclanthology.org/2024.sighan-1.18/) 作者团队，以及大方公开纯检索成绩的同行（`Recallium`、`MemHouse 2.0`、`Agent-Memory-Hub`）。
+- **关键论文与先行记忆项目**：帮我们立住架构红线的 **RAW-RAG**（`arXiv:2610.30755`）、DeepMind **LIMIT**（ICLR 2026）与 Meta **MemRSI**（`arXiv:2611.36706`），以及 `Nowledge Mem`、`Mem0`、`Graphiti`、`Letta`、`LongMemOS`、`EverMemOS`、`Hindsight` 等先行开源记忆项目与社区讨论。
+- **AI 工程与 X 实战社区**：打造一线 AI 编程代理的工程师们，以及在 X 上无私分享真实工作流的创作者（包括以“妄想提示词 + 强实证”启发我们的土豆姐 Lauren Tan `@poteto`、数字生命卡兹克 `@Khazix0918`，以及众多公开拆解记忆系统与单机 SQLite 工程踩坑的开发者）。
+
+---
+
 ## 许可协议
 
 BoatMem 采用 **双协议授权**：

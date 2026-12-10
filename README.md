@@ -201,6 +201,17 @@ flowchart LR
 
 ---
 
+## Acknowledgements
+
+BoatMem stands on the shoulders of open-source infrastructure, researchers, and practitioners:
+
+- **Core stack & open models**: the [Rust](https://www.rust-lang.org/) ecosystem (`rusqlite`, `serde`, `clap`, `sha2`, `chacha20poly1305`, `zeroize`), [SQLite & FTS5](https://www.sqlite.org/), [Tencent `WeMM-Embedding-2B`](https://huggingface.co/tencent/WeMM-Embedding-2B), [Alibaba `Qwen3-Reranker-0.6B`](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B), [Anthropic MCP](https://modelcontextprotocol.io/), and [Ollama](https://ollama.com/).
+- **Public benchmarks & transparent peers**: the authors of [LongMemEval](https://arxiv.org/abs/2410.10813), [LoCoMo](https://arxiv.org/abs/2402.17753), [MemoryAgentBench](https://arxiv.org/abs/2507.05257), and [PerLTQA](https://aclanthology.org/2024.sighan-1.18/), as well as teams publishing reader-independent retrieval numbers (`Recallium`, `MemHouse 2.0`, `Agent-Memory-Hub`).
+- **Research & peer memory systems**: papers that shaped our architectural guardrails — **RAW-RAG** (`arXiv:2610.30755`), DeepMind **LIMIT** (ICLR 2026), and Meta **MemRSI** (`arXiv:2611.36706`) — and pioneering AI memory projects (`Nowledge Mem`, `Mem0`, `Graphiti`, `Letta`, `LongMemOS`, `EverMemOS`, `Hindsight`) whose open designs and community discussions clarified key trade-offs.
+- **AI engineering community**: frontline AI coding agent builders and practitioners openly sharing empirical workflows on X (including Lauren Tan `@poteto` on delusional-goal + empirical verification prompting, `@Khazix0918`, and developers documenting real-world agent memory & single-SQLite engineering).
+
+---
+
 ## Licensing
 
 BoatMem is **dual-licensed**:

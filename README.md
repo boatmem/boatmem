@@ -2,14 +2,14 @@
 
 # BoatMem（舟忆）
 
-**Local, offline-verifiable AI agent memory in a single 18 MB Rust binary.**  
-Zero write-time LLM tokens · Single SQLite ACID ledger · Zero Docker or GPU required.
+**SOTA 0-LLM retrieval (`#1` reported on LongMemEval-S `Hit@1 95.74%` · `Strict R@10 99.05%` · `All@10 97.66%` · `MRR@10 0.9755`) in a single 18 MB Rust binary.**  
+Offline-verifiable bitemporal AI agent memory · 0 write-time LLM tokens · Zero Docker or GPU required.
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0%20%2B%20Commercial-blue.svg" alt="License: AGPL-3.0 + Commercial"></a>
   <a href="https://github.com/boatmem/boatmem/releases"><img src="https://img.shields.io/badge/release-v0.1.0-16a34a.svg" alt="Release v0.1.0"></a>
+  <img src="https://img.shields.io/badge/LME--S%20retrieval-%231%20reported%20(97.66%25%20All%4010)-0d9488.svg" alt="LME-S Retrieval #1 Reported">
   <img src="https://img.shields.io/badge/binary-18%20MB%20Rust-orange.svg" alt="18 MB Rust Binary">
-  <img src="https://img.shields.io/badge/write%20cost-0%20LLM%20tokens-0d9488.svg" alt="0 Write LLM Tokens">
   <img src="https://img.shields.io/badge/MCP-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-6366f1.svg" alt="MCP Compatible">
 </p>
 
@@ -92,14 +92,30 @@ cargo test --locked -p boatmem --test acceptance
 
 ---
 
-## Benchmarks (`v0.1.0` · Pure 0-LLM Write)
+## Benchmarks (`v0.1.0` · SOTA 0-LLM Retrieval & 5,157q End-to-End)
 
 <!-- BOATMEM_RESULTS:readme:START -->
-All **5,157 public benchmark questions** completed with **0 errors** and **0 write-time LLM calls** (no LLM fact extraction, graph construction, or reflection at ingest):
+### 1. Pure 0-LLM Retrieval Leaderboard — `#1` Reported on LongMemEval-S (Reader-Independent)
+
+Unlike end-to-end QA (which varies with Reader LLM strength), **pure retrieval recall is 100% Reader-independent**. Across publicly disclosed full retrieval benchmarks on **LongMemEval-S (470 answerable questions, session-level)**, BoatMem ranks **`#1` on four core metrics (`Hit@1`, `Strict R@10`, `All@10`, `MRR@10`)** and ties `#1` on `Hit@5 / Hit@10` — with **0 write-time LLM calls**:
+
+| System (Public Full Retrieval Disclosure) | Write LLM | Hit@1 | Hit@5 | Strict R@5 | Strict R@10 | All@5 | **All@10** | **MRR@10** | Latency p50 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **BoatMem `v0.1.0` (`native_fused_rerank32`)** | **0-LLM** | **95.74%** | **99.79%** | 97.57% | **99.05%** | 93.62% | **97.66%** | **0.9755** | 2,690 ms |
+| **BoatMem `v0.1.0` (`facts_hybrid`, no rerank)** | **0-LLM** | 92.13% | 99.15% | 96.41% | 98.95% | 91.70% | 97.45% | 0.9511 | **94.3 ms** |
+| Recallium *(2026 public retrieval benchmark)* | — | 95.4% | **99.8%** | **98.3%** | 98.6% | **96.0%** | 96.8% | 0.972 | — |
+| MemHouse 2.0 *(CPU 33M, no LLM)* | 0-LLM | — | 99.1% | — | — | 91.7% | 97.2% | — | **37 ms** |
+| Agent-Memory-Hub *(2026)* | — | — | — | 97.4% | 98.4% | — | — | 0.9129 | — |
+| BM25 Production Baseline | 0-LLM | — | 96.2% | — | — | 84.7% | — | — | — |
+
+> Even **without reranking** (`facts_hybrid`, **`94.3 ms` p50**), BoatMem hits **`99.79% Hit@10`** and **`97.45% All@10`**, surpassing both Recallium (`96.8%`) and MemHouse 2.0 (`97.2%`) on full-evidence recall.  
+> - **LoCoMo-10 (1,536 answerable, session-level)**: `session_fused` reaches **`93.75% Hit@5` · `81.71% All@5` · `89.13% All@10`** (`131.7 ms` p50 vs. MemHouse 2.0 `90.1% / 78.8% / 87.6%`).  
+> - **Chinese `PerLTQA-ZH` (8,593 QA · 141 characters · 0-LLM)**: pure CPU FTS5 (**Tier 0, 0 GPU, 0 embeddings**) hits **`92.87% Hit@5` · `94.43% Hit@10`** at **`2.75 ms` p50**; Hybrid (`WeMM-2B`) hits **`96.03% Hit@10`** at **`3.45 ms` p50** (`social_relationship 99.67%`, `events 97.82%`); even pooling all 141 characters into one global hard store holds **`91.47% Hit@10`** (`43.4 ms` p50).
+
+### 2. End-to-End Public Benchmarks (5,157 / 5,157 Questions · 0 Errors · 0-LLM Write)
 
 | Benchmark | Questions | **Headline Result** | Key Verification |
 | --- | ---: | ---: | --- |
-| **Pure 0-LLM Retrieval (LongMemEval-S)** | 470 | **Hit@5 `99.79%`** · **All@10 `97.66%`** | 100% Reader-independent; no-rerank `facts_hybrid` hits **99.79% Hit@10** at **`94.3 ms` p50** |
 | **LongMemEval-S (End-to-End)** | 500 | **92.00%** (`460/500`, 3-Judge) | Unseen 458q blind split **91.92%** (0 overfit) · strict single judge `grok-4.7` **90.00%** |
 | **LoCoMo-10 (All Cat 1–5)** | 1,986 | **86.51%** (`1,718/1,986`, 3-Judge) | Cat 5 Adversarial **91.70%** (det. abstain `90.81%`) · Cat 1–4 **85.00%** · unseen `conv_1..9` **86.40%** |
 | **MemoryAgentBench (4 Pillars)** | 2,671 | **AR `87.47%`** · **CR `84.13%`** | Full 2,671q avg **67.98%** · paper-aligned 2,071q **64.57% (`R@5`) / 65.61% (`R@10`)** · zero cheats |
@@ -115,6 +131,15 @@ All **5,157 public benchmark questions** completed with **0 errors** and **0 wri
 | **LongMemEval-S** (`native_fused_rerank32`) | 470 | **95.74%** | **99.79%** | **99.79%** | **97.57%** | **99.05%** | **93.62%** | **97.66%** | **0.9755** | 2,689.6 / 3,720.0 ms |
 | **LoCoMo-10** (`session_fused`, no rerank) | 1,536 | 74.80% | **93.75%** | **97.59%** | 87.55% | **93.86%** | 81.71% | **89.13%** | 0.8300 | **131.7 / 173.7 ms** |
 | ↳ LoCoMo-10 Turn-Level (`dia_fused`, no rerank) | 1,536 | 17.51% | 50.39% | 70.64% | 44.20% | 63.45% | 39.26% | 57.75% | 0.3087 | 131.7 / 173.7 ms |
+
+#### Chinese Public Retrieval: `PerLTQA-ZH` (8,593 QA · 141 Characters · 7,521 Memories · 0-LLM)
+
+| Split & Mode | Questions | Hit@1 | Hit@5 | **Hit@10** | MRR@10 | NDCG@5 | Latency `p50 / p95` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Per-Protagonist Official** (`Tier 0` Pure CPU FTS5) | 8,593 | **69.86%** | **92.87%** | 94.43% | **0.8007** | **0.8317** | **2.75 / 3.28 ms** |
+| **Per-Protagonist Official** (Hybrid `WeMM-2B`) | 8,593 | 61.32% | 92.26% | **96.03%** | 0.7469 | 0.7876 | **3.45 / 4.10 ms** |
+| **Global 141-Char Hard Store** (`Tier 0` Pure CPU FTS5) | 8,593 | **64.04%** | **88.56%** | **91.47%** | **0.7475** | **0.7795** | **43.4 / 117.4 ms** |
+| **Global 141-Char Hard Store** (Hybrid `WeMM-2B`) | 8,593 | 54.92% | 85.42% | 90.79% | 0.6803 | 0.7188 | 46.0 / 121.5 ms |
 
 #### Full Tier 1 End-to-End Breakdown (`tencent/WeMM-Embedding-2B` + `Qwen/Qwen3-Reranker-0.6B` + deterministic `cortex.db`)
 
@@ -159,7 +184,7 @@ flowchart LR
 ## Documentation, Known Limits & Roadmap
 
 - **Deep Docs**: [CLI, MCP, Web & Hard-Forget Reference](docs/REFERENCE.md) · [6-Crate Codebase & RFC Archive (`RFC-0001`–`0009`)](docs/README.md) · [Schema Compatibility (`v1–v5`)](docs/COMPATIBILITY.md) · [Pipe Examples](examples/)
-- **Known `v0.1.0` limits**: unconditional 32-candidate reranking adds ~2.6s latency vs. `94 ms` no-rerank; very long single-document corpora have high tail latency; LoCoMo turn-level recall (`dia_fused All@10 = 57.75%`) has room to grow; Chinese public benchmark (`PerLTQA-ZH`), smaller-Reader baselines, and public benchmark replay scripts are up next.
+- **Known `v0.1.0` limits**: unconditional 32-candidate reranking adds ~2.6s latency vs. `94 ms` no-rerank; very long single-document corpora have high tail latency; LoCoMo turn-level recall (`dia_fused All@10 = 57.75%`) and `PerLTQA-ZH` profile queries have room to grow; `PerLTQA-ZH` end-to-end QA, smaller-Reader baselines, and public benchmark replay scripts are up next.
 - **`v0.1.5`**: confidence-gated reranking (`<80 ms` p50 fast path), `exclude_sessions` zero-duplicate pagination, lightweight deterministic entity graph (`PPR`), and tail-latency fixes.
 - **`v0.2.0`**: optional isolated async reflection (`RFC-0008`) and native multimodal verbatim witnesses (audio `ms` spans, PDF `bbox`, image embeddings, encrypted asset vault, and two-hop MCP grounding).
 
